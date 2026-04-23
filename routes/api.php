@@ -50,3 +50,9 @@ Route::prefix('auth')->group(function () {
     Route::get('/logout', [LoginController::class, 'logout'])->middleware('auth:sanctum');
     Route::get('/user', [LoginController::class, 'getUser'])->middleware('auth:sanctum');
 });
+
+// route midtrans
+Route::prefix('midtrans')->group(function () {
+    Route::post('/transaction', [\App\Http\Controllers\MidtransController::class, 'createTransaction'])->middleware(['auth:sanctum', 'can:kasir']);
+    Route::post('/webhook', [\App\Http\Controllers\MidtransController::class, 'webhook']);
+});

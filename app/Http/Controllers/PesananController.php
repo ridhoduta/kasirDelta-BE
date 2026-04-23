@@ -64,6 +64,9 @@ class PesananController extends Controller
             }
             
             DB::commit();
+            
+            // Load relations so FE gets the full data
+            $pesanan->load('detailPesanan');
 
             return response()->json($pesanan, 201);
         } catch (\Exception $e) {

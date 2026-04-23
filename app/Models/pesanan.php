@@ -13,6 +13,8 @@ class Pesanan extends Model
     protected $fillable = [
         'tanggal',
         'totalharga',
+        'snap_token',
+        'pembayaran_status',
     ];
 
     // Relasi: Satu pesanan memiliki banyak detail pesanan
