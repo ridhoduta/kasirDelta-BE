@@ -17,11 +17,13 @@ class LoginController extends Controller
         'device_name' => 'required',
     ]);
  
-    $user = User::where('name', $request->name)->first();
+    $user = User::where('name', $request->name)
+                ->orWhere('email', $request->name)
+                ->first();
  
     if (! $user || ! Hash::check($request->password, $user->password)) {
         throw ValidationException::withMessages([
-            'email' => ['The provided credentials are incorrect.'],
+            'name' => ['The provided credentials are incorrect.'],
         ]);
     }
  
