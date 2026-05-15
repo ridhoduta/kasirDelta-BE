@@ -15,6 +15,7 @@ class Pesanan extends Model
         'totalharga',
         'snap_token',
         'pembayaran_status',
+        'pengiriman_status',
     ];
 
     // Relasi: Satu pesanan memiliki banyak detail pesanan

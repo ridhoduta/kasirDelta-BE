@@ -228,7 +228,11 @@ class BarangUkuranController extends Controller
 
     public function getByBarangId($barangid)
     {
-        $data = DB::table('barang_ukuran')->join('ukuran', 'barang_ukuran.ukuranid', '=', 'ukuran.ukuranid')->where('barang_ukuran.barangid', $barangid)->select('barang_ukuran.barangukuranid', 'barang_ukuran.harga', 'ukuran.ukuranid', 'ukuran.ukuran')->get();
+        $data = DB::table('barang_ukuran')
+            ->join('ukuran', 'barang_ukuran.ukuranid', '=', 'ukuran.ukuranid')
+            ->where('barang_ukuran.barangid', $barangid)
+            ->select('barang_ukuran.barangid', 'barang_ukuran.barangukuranid', 'barang_ukuran.harga', 'ukuran.ukuranid', 'ukuran.ukuran')
+            ->get();
 
         return response()->json($data);
     }

@@ -41,6 +41,7 @@ Route::delete('pemasukan/{id}', [PemasukanController::class, 'destroy'])->middle
 Route::post('barang-ukuran', [BarangUkuranController::class, 'store'])->middleware(['auth:sanctum', 'can:kasir']);
 // Route::post('barang-ukuran', [BarangUkuranController::class, 'store']);
 Route::post('pesanan', [PesananController::class, 'store'])->middleware(['auth:sanctum', 'can:kasir']);
+Route::patch('pesanan/{id}/shipping-status', [PesananController::class, 'updateShippingStatus'])->middleware(['auth:sanctum', 'can:admin']);
 Route::post('bahan/{id}', [BahanController::class, 'store'])->middleware(['auth:sanctum', 'can:admin']);
 Route::post('ukuran', [UkuranController::class, 'store'])->middleware(['auth:sanctum', 'can:kasir']);
 
